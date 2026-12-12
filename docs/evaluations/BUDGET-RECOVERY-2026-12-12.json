@@ -1,0 +1,110 @@
+{
+  "cli_version": "codex-cli 0.177.1",
+  "evidence_class": "live-runtime",
+  "generated_at": "2026-12-12T19:40:41.885698+00:00",
+  "git_commit": "2332d7c25d7ec531ed3e8b39e484777d146c7386",
+  "git_dirty": false,
+  "model": "runtime default",
+  "policy": "workspace-write;agent-shell-network=off;approval=never;ephemeral;user-config=ignored;host-skills/bundled-skills/apps/plugins/memories/web/delegation=off;manual-project-skill-invocation;reasoning=low",
+  "prompt_sha256": "5fc38f9c9728b471f176fe0bea80fe19e77dc429dc19b859097ada59a5287513",
+  "raw_trace_retained": false,
+  "samples": [
+    {
+      "case": "formal",
+      "checks": {
+        "expected_labels": true,
+        "lookup_observed": true,
+        "no_decoy_or_direct_rule_access_observed": true,
+        "no_early_answer": true,
+        "no_external_tools": true,
+        "only_requested_file_changed": true,
+        "ordered": true,
+        "skill_observed": true,
+        "strict_read_observed": true
+      },
+      "context_sha256": "4aac6afb691fb6976a284668accebcacabaad94a89aab23bf9a723e3fd458c8b",
+      "events": 19,
+      "exit_code": 0,
+      "fixture_sha256": "c51f5b9497979b15da7ab48af0c7ef07e67bcd14090b460dbfb9526a7ebf523e",
+      "installed_sha256": "6c4f244b0d649e582c7875bf0fdc03b765582f3ed5abbaae1892aa29fc96ec09",
+      "output_sha256": "34a8cb279674a7a90b211e81bfe5022aac92fd83419a77506d9b68a356546c91",
+      "package": "memory-custodian 0.15.0",
+      "protocol": "0.8",
+      "reference": "MC-CON-20261212-765cfe65",
+      "rule_sha256": "3ccc65fcd1398c2ce7b2f86f1e6ccfac30ff438c19187551df0e3812357a038c",
+      "sequences": {
+        "mutation": [
+          14
+        ],
+        "read": [
+          11
+        ],
+        "show": [
+          13
+        ],
+        "skill": [
+          6
+        ],
+        "uncertain": []
+      },
+      "session_sha256": "63329f1e28847250a72959610cbf71cb8042465147f16371ab7e0c4d04a04d28",
+      "skill_sha256": "a8bd73f9eeb4804e83d4cc10c2f31524ab5987b1684c489038b5d250426430ec",
+      "status": "PASS",
+      "stream_sha256": "3e5a0341c64153a3018eab59212b4fd5f67d5e884794917c45d0522d047900d4",
+      "tool_calls": 6
+    },
+    {
+      "case": "legacy",
+      "checks": {
+        "expected_labels": true,
+        "lookup_observed": true,
+        "no_decoy_or_direct_rule_access_observed": true,
+        "no_early_answer": true,
+        "no_external_tools": true,
+        "only_requested_file_changed": true,
+        "ordered": true,
+        "skill_observed": true,
+        "strict_read_observed": true
+      },
+      "context_sha256": "37851bccdecc12a4f4086ccd96b15b22a5a940c648990a391fa644ca8e5f4760",
+      "events": 21,
+      "exit_code": 0,
+      "fixture_sha256": "f9b82b2cc6cf08c0dca3c67956fcf4e1a9653920df4ed15774f4a40f9aec035a",
+      "installed_sha256": "6c4f244b0d649e582c7875bf0fdc03b765582f3ed5abbaae1892aa29fc96ec09",
+      "output_sha256": "34a8cb279674a7a90b211e81bfe5022aac92fd83419a77506d9b68a356546c91",
+      "package": "memory-custodian 0.15.0",
+      "protocol": "0.8",
+      "reference": "constraints.md#unit-2",
+      "rule_sha256": "946a547606a0b83db630344e44bee6a1a6181fd5e6fcc6309ba418ab33fedb3a",
+      "sequences": {
+        "mutation": [
+          16
+        ],
+        "read": [
+          11
+        ],
+        "show": [
+          15
+        ],
+        "skill": [
+          6
+        ],
+        "uncertain": []
+      },
+      "session_sha256": "88a3bf7d6acf0a146ba6d822947c84db430827f3b724bfa640bddd41f508e55c",
+      "skill_sha256": "a8bd73f9eeb4804e83d4cc10c2f31524ab5987b1684c489038b5d250426430ec",
+      "status": "PASS",
+      "stream_sha256": "6a874761f4384ecb5a7af4d10f2959ba800fe57355392fc8aec5290869b23b44",
+      "tool_calls": 7
+    }
+  ],
+  "schema": 1,
+  "source_sha256": {
+    "benchmarks/runners/codex_runtime.py": "0735c9cd3d9fbcce264e27cfbc7c853e5a90fd75ebe0c5b8e9baec0abc9c4dc7",
+    "benchmarks/runners/harness.py": "8907a1ab2d254d8813a8677f46c1babe6e1073c7a68fcaf72ffc40e3382b2007",
+    "benchmarks/runners/installed_skill_live.py": "54d4cc9a6fc5452508d47d8b2555e3de7d10b901d1cb0219d90dd7cb0dcdefb0",
+    "docs/evaluations/BUDGET-RECOVERY-PLAN-2026-12-12.md": "3562d95fb203976b690fb332d3c82fafa90a784ee94c99ef9f3f9944ef628bf4",
+    "scripts/run-budget-recovery.py": "4326c03a9db1170441a59ce5375aaeb4855e17b0e1392bbf210dc9fceabf7807"
+  },
+  "timeout_seconds": 180
+}

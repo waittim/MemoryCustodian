@@ -28,6 +28,20 @@ def command(name, text, output, code=0):
 EDIT = [{"type": "item.started", "item": {"type": "file_change", "id": "edit"}}]
 
 
+class InstallationTests(unittest.TestCase):
+    def test_only_tracked_components_are_staged(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory).resolve()
+            (root / "cli").mkdir()
+            (root / "cli/entry.py").write_bytes(b"tracked")
+            (root / "cli/.DS_Store").write_bytes(b"ignored")
+            (root / "cli/demo.egg-info").mkdir()
+            (root / "cli/demo.egg-info/PKG-INFO").write_bytes(b"ignored")
+            with patch.object(run.subprocess, "check_output", return_value=b"cli/entry.py\0"):
+                run.stage_install(root, root / "stage")
+            self.assertEqual(smoke.fingerprints(root / "stage"), {"cli/entry.py": smoke.sha(b"tracked")})
+
+
 @unittest.skipUnless(os.name == "posix", "requires the installed POSIX shell wrapper and symlinks")
 class BudgetRecoveryTests(unittest.TestCase):
     @classmethod

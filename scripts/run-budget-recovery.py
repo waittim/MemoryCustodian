@@ -37,11 +37,32 @@ METHODS = (
     "scripts/run-budget-recovery.py", "benchmarks/runners/installed_skill_live.py",
     "benchmarks/runners/codex_runtime.py", "benchmarks/runners/harness.py",
     "docs/evaluations/BUDGET-RECOVERY-PLAN-2026-12-12.md",
+    "docs/evaluations/BUDGET-RECOVERY-INSTALL-PLAN-2026-12-12.md",
 )
 
 
+def stage_install(root: Path, destination: Path) -> None:
+    """Keep ignored local files out of the runtime, even in a clean checkout."""
+    names = subprocess.check_output(
+        ["git", "-c", "core.fsmonitor=false", "ls-files", "-z", "--",
+         "cli", "skills", "bin", "scripts/memory-custodian"],
+        cwd=root, timeout=10,
+    )
+    for name in names.decode("utf-8").split("\0"):
+        if not name:
+            continue
+        source = root / name
+        if not source.is_file() or source.resolve() != source or not source.is_relative_to(root):
+            raise smoke.SmokeError("expected a regular tracked component")
+        target = destination / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(source, target)
+
+
 def prepare(checkout: Path, state: Path, case: str) -> dict:
-    base = smoke.prepare_fixture(ROOT, checkout, state, "scoped-implementation")
+    with tempfile.TemporaryDirectory(prefix="mc-install-") as directory:
+        stage_install(ROOT, Path(directory))
+        base = smoke.prepare_fixture(Path(directory), checkout, state, "scoped-implementation")
     memory = checkout / "docs/memory"
     constraints = memory / "constraints.md"
     formal = constraints.read_text(encoding="utf-8").split("# Constraints", 1)[1].strip()
@@ -80,6 +101,7 @@ def prepare(checkout: Path, state: Path, case: str) -> dict:
             "metadata": {"case": case, "reference": ref, "fixture_sha256": smoke.tree_digest(initial),
                          "package": base["package_version"], "protocol": base["protocol_version"],
                          "installed_sha256": smoke.tree_digest(base["installed_files_sha256"]),
+                         "installed_files": len(base["installed_files_sha256"]),
                          "skill_sha256": base["skill_sha256"], "context_sha256": data["context_sha256"],
                          "rule_sha256": smoke.sha(record["text"].encode())}}
 
