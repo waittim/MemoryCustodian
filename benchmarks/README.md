@@ -15,6 +15,10 @@ results. Each record is created once. Verification excludes machine details,
 Git metadata, method digest and timing observations. Historical outcome
 checks remain independent. See the [recorded results and method](../docs/evaluations/benchmark/DISCOVERY-RESULTS.md).
 
+The separate [budget recovery smoke test](../docs/evaluations/BUDGET-RECOVERY-RESULTS-2026-12-12.md)
+uses live inference only when explicitly invoked. Its offline observer tests
+run with the unit suite.
+
 ## Original development pilot
 
 This directory is the v0.13 measurement foundation. It does not change Protocol 0.8, Entry schema 3, or the production CLI. A passing integrity check is not evidence that MemoryCustodian improves agent task success, reliability, or token use.

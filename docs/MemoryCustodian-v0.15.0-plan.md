@@ -1,8 +1,9 @@
 # MemoryCustodian 0.15.0 scope and validation
 
-**Local candidate, 2026-12-12.** The branch starts at `origin/main` commit
-`c6cd5b1` (v0.14.0). Commit `a22ba9b` implements the candidate for package
-0.15.0, Protocol 0.8 and Entry schema 3. No migration is required.
+**Unreleased candidate, 2026-12-12.** The branch starts at `origin/main`
+commit `c6cd5b1` (v0.14.0). Commits `a22ba9b` and `5bef150` implement the
+package changes. Protocol 0.8 and Entry schema 3 remain in effect.
+No migration is required.
 
 ## Scope decision
 
@@ -33,7 +34,26 @@ The [reference contract](../skills/memory-custodian/references/routing-policy.md
 keeps entry selection and budget limits intact. Affected contexts can have
 new hashes because the reported references are part of the rendered bytes.
 
-## Local validation
+## Independent review and follow-up
+
+A read-only review of the first two branch commits found one more case.
+A manifest could route `rules/sample.md` directly without registering it in
+the optional index. Omitted bullets then advertised unusable `#unit-N`
+references. A heading with the ID of a real preference could hide the
+preference from `loaded_entry_ids` and send a reader to the wrong text.
+
+Commit `5bef150` uses the snapshot's canonical flag to give those units
+one-based source lines. Two new regression tests cover the direct route
+and a declared area that still supports `show`. The reviewer verified both
+reproductions against the fix and found no change to route selection,
+selected content or lookup authority. The review also reproduced the 18
+offline routes, 30 dependencies, 106 fact checks and both lexical fixtures.
+
+The [installed Skill test](evaluations/BUDGET-RECOVERY-RESULTS-2026-12-12.md)
+observed successful recovery before editing in both reference formats.
+The first sample and the separate package-matched sample remain available.
+
+## Initial local validation at `a22ba9b`
 
 | Check | Result |
 | --- | --- |
@@ -59,7 +79,22 @@ initialization, strict read, routing, privacy, security and selected audit
 checks. A subsequent overflow fixture verified both `show` targets and
 unchanged repeat reads. The benchmark stays outside the plugin payload.
 
-This evidence covers local code and package behavior. The CI workflow
-also runs deterministic discovery verification on Linux and Windows.
-Live-agent effectiveness, remote job outcomes and publication are outside
-this local record.
+## Validation after review
+
+The full macOS suite passed 626 tests on Python 3.12.16 at `2332d7c`.
+After the fixture isolation change at `89613de`, all 21 recovery and
+installed-Skill tests passed, including the new staging control. The
+deterministic discovery results matched the original record.
+
+The final package inputs match `5bef150`. On that clean commit, Python
+3.13.14 built both formats twice. Repeated builds matched byte for byte.
+Both formats agreed on all file bytes and modes and passed the extracted
+wrapper checks described above.
+
+| Format | Entries | SHA-256 |
+| --- | ---: | --- |
+| ZIP | 61 | `d1d43287866bcc6ec81d372e4676886c6e93729c4463202f05739e23539ce354` |
+| tar.gz | 61 | `047aee2912ad7ee81aa6c15a86f3ee24b1c4aa8527f0794fb3ff547c959b1f36` |
+
+CI runs offline discovery verification on Linux and Windows. Live
+inference remains opt-in. These checks do not publish the package.

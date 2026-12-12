@@ -13,10 +13,16 @@ _Candidate for package version 0.15.0 (unreleased)._
   remove an unrelated entry from the JSON list of loaded IDs.
 - Legacy lookups use the captured Markdown snapshot. A fenced example inside
   an entry no longer hides that entry from lookup.
+- Directly routed files outside the canonical index report source lines for
+  omitted content. A heading in one of those files can no longer claim a
+  real entry's ID or hide that entry from the loaded list.
 - Added [offline discovery checks](benchmarks/README.md#scoped-discovery)
   across the 18 pinned development tasks and two labeled lexical fixtures.
   The scan stays in the benchmark. Production recall and persistent indexing
   remain deferred. Protocol 0.8 and Entry schema 3 are unchanged.
+- In an [installed Skill smoke test](docs/evaluations/BUDGET-RECOVERY-RESULTS-2026-12-12.md),
+  Codex followed both a formal ID and a legacy reference to recover the
+  omitted rule before editing. Both cases used the same synthetic task.
 
 ## v0.14.0 - 2026-12-12
 

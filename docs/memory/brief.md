@@ -16,5 +16,5 @@ Current direction:
 - Keep context packs small and manifest-driven; substantial work uses `brief.md` plus root constraints and explicit scope.
 - Keep memory useful through real project briefs, concise scope-first decisions, and semantic review before decision archival.
 - Keep Protocol 0.8. Require information-matched pilots before recall, checkpoints or memory formation and held-out evidence for general effectiveness claims.
-- 0.15 fixes budget references. All 18 fixture reads delivered their facts. Keep lexical scans offline in benchmarks and defer product recall and indexes. See docs/evaluations/benchmark/DISCOVERY-RESULTS.md.
+- 0.15 fixes budget references. Use line numbers outside the canonical index. Keep lexical scans offline and defer product recall and indexes. See docs/MemoryCustodian-v0.15.0-plan.md for review and recovery evidence.
 - Preserve pilot results, 89 offline contract controls and separate installed Skill samples, including failures and blockers. Automatic discovery and checkpoint value remain unproven. See docs/MemoryCustodian-v0.14.0-readiness.md.
