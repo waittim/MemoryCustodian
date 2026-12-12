@@ -1,5 +1,22 @@
 # Controlled benchmark harness
 
+## Scoped discovery
+
+Run `python3 scripts/check-discovery.py` for the 0.15 offline checks. The runner
+recreates the 18 original development checkouts and checks strict CLI reads
+against declared facts and dependencies. It then compares two sizes of a
+separate NightNotes fixture with [eight labeled queries](discovery/queries.json).
+The lexical scorer runs only in the benchmark. No model, network, persistent
+index or private project data is needed.
+
+Use `--timing-rounds 10` for a local timing sample, `--record <new-file>` to
+retain UTF-8/LF evidence, and `--verify <record>` to compare deterministic
+results. Each record is created once. Verification excludes machine details,
+Git metadata, method digest and timing observations. Historical outcome
+checks remain independent.
+
+## Original development pilot
+
 This directory is the v0.13 measurement foundation. It does not change Protocol 0.8, Entry schema 3, or the production CLI. A passing integrity check is not evidence that MemoryCustodian improves agent task success, reliability, or token use.
 
 ## What a run can answer

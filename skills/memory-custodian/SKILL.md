@@ -5,7 +5,7 @@ description: Use when a project contains docs/memory/, or when the user asks to 
 
 # MemoryCustodian
 
-This skill describes package 0.14.0 / Protocol 0.8. Protocol 0.8 keeps the
+This skill describes package 0.15.0 / Protocol 0.8. Protocol 0.8 keeps the
 Protocol 0.7 routing and identity rules while adding Entry schema 3,
 transaction schema 1, audit schema 1, output schema 1, and the versioned
 ErasureScope schema 1. It is a pre-1.0 reliability release, not a promise of
@@ -99,6 +99,8 @@ declared canonical tasks or an explicit rule request; profiles are explicit-only
 declared path globs or an explicit area request. Inspect `read --explain` dispositions and stable reason codes.
 When path-routed areas exist but scope is missing, routing is INCOMPLETE—not evidence that no area applies.
 `subjects.md` is read by protocol operations but is not injected into normal context packs.
+For budget omissions, inspect only the needed [reported reference](references/routing-policy.md#budget-references)
+within the approved scope. Refresh positional references after edits.
 
 ## Writing Memory
 

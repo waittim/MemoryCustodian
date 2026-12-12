@@ -15,6 +15,7 @@ from .entries import (
     structured_entry_schema_issues,
     structured_entry_storage_issues,
     structured_relation_issues,
+    unit_references,
     validate_evidence,
     validate_scope,
 )
@@ -28,16 +29,14 @@ from .mutations import TextMutation
 from .protocol import (
     CURRENT_PROTOCOL_VERSION,
     compare_versions,
-    iter_markdown_files,
     manifest_contract_metadata,
     manifest_with_optional_module_index,
-    parse_markdown_units,
     prepended_text,
     resolve_memory_dir,
     resolve_project_root,
     read_managed_text,
 )
-from .snapshot import build_snapshot
+from .snapshot import MemorySnapshot, build_snapshot
 from .subjects import load_subjects, validate_subject_registry
 from .plans import MutationPlan, digest_text, publish_plan
 from .output import publish_data
@@ -60,26 +59,24 @@ class IndexedEntry:
     structured: StructuredEntry | None = None
 
 
-def _legacy_records(memory_dir: Path, *, include_archive: bool) -> list[IndexedEntry]:
+def _legacy_records(snapshot: MemorySnapshot, *, include_archive: bool) -> list[IndexedEntry]:
     records: list[IndexedEntry] = []
-    for path in iter_markdown_files(memory_dir, include_archive=include_archive):
-        relative = path.relative_to(memory_dir).as_posix()
-        if relative in {"manifest.md", "subjects.md", "brief.md", "reconciliations.md"} or path.name.casefold() == "readme.md":
+    for source in snapshot.files:
+        if not source.canonical or (source.archive and not include_archive):
             continue
-        document = parse_markdown_units(read_managed_text(memory_dir, path))
-        semantic_ordinal = 0
-        for unit in document.units:
-            if unit.kind not in {"h2", "bullet"}:
-                continue
-            semantic_ordinal += 1
-            if re.search(r"(?m)^## MC-(?:DEC|CON|DNU|PREF|AREA|INBOX|TOMB)-\d{8}-[0-9a-f]{8}\b", unit.text, re.I):
+        relative = source.relative
+        if relative in {"manifest.md", "subjects.md", "brief.md", "reconciliations.md"}:
+            continue
+        if source.markdown_document is None:
+            raise ValueError(f"Cannot list entries in malformed Markdown: {relative}")
+        for item in unit_references(relative, source.markdown_document):
+            if not item.legacy:
                 continue
             scope = (
                 f"area:{Path(relative).stem}"
                 if relative.startswith("areas/") else "project"
             )
-            unit_ref = f"{relative}#unit-{semantic_ordinal}"
-            records.append(IndexedEntry(unit_ref, "legacy", scope, relative, unit.text.strip()))
+            records.append(IndexedEntry(item.ref, "legacy", scope, relative, item.source.text.strip()))
     return records
 
 
@@ -100,7 +97,7 @@ def build_index(
         )
         for entry in canonical
     ]
-    records.extend(_legacy_records(memory_dir, include_archive=include_archive))
+    records.extend(_legacy_records(snapshot, include_archive=include_archive))
     reconciliation = memory_dir / "reconciliations.md"
     if reconciliation.exists():
         from .reconciliations import parse_reconciliations, validate_reconciliations

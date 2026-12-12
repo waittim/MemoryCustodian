@@ -2,6 +2,22 @@
 
 ## Unreleased
 
+_Candidate for package version 0.15.0 (unreleased)._
+
+### Scoped discovery
+
+- Fixed budget references in `read` and `audit --routing-input`. Legacy
+  headings and bullets now use the same numbering as `list` and `show`,
+  including files with introductory text or mixed entry formats. Source-only
+  passages use one-based line references. An ID quoted in a bullet cannot
+  remove an unrelated entry from the JSON list of loaded IDs.
+- Legacy lookups use the captured Markdown snapshot. A fenced example inside
+  an entry no longer hides that entry from lookup.
+- Added [offline discovery checks](benchmarks/README.md#scoped-discovery)
+  across the 18 pinned development tasks and two labeled lexical fixtures.
+  The scan stays in the benchmark. Production recall and persistent indexing
+  remain deferred. Protocol 0.8 and Entry schema 3 are unchanged.
+
 ## v0.14.0 - 2026-12-12
 
 Package 0.14.0 improves benchmark grading and installed-workflow verification.

@@ -32,3 +32,23 @@ codes state observable causes; skipped never means “not relevant.”
 
 Root `constraints.md` is the generated safety baseline for substantial tasks. Custom Protocol 0.6 routes are
 preserved during migration; missing root-constraint coverage remains a routing safety warning until reviewed.
+
+## Budget references
+
+`COMPLETE` describes route selection. A selected file may still have omitted
+units. Check `read --explain` or JSON `data.budget_omissions` for the module,
+`unit_ref` and `MC-OMIT-BUDGET`. The same invocation in `audit --routing-input`
+reports the same references.
+
+- Use `show <ENTRY_ID>` for a formal entry. Only its canonical H2 assigns the ID.
+- Use `show 'constraints.md#unit-2'` for a legacy unit with that reported
+  reference. Count visible H2 sections and unambiguous top-level bullets
+  from one, including formal H2s. Preambles, free prose and fenced examples
+  do not consume positions.
+- A source locator such as `brief.md#line-4` points to a one-based line in
+  the routed file. It has no selectable entry and cannot be passed to `show`.
+
+Positional references describe the captured file. Rerun the same scoped read
+after edits. Inspecting a reference does not authorize additional modules,
+resolve conflicts, or promote a candidate. Verify status before relying on an
+entry.

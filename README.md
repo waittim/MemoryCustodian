@@ -8,13 +8,15 @@ It stores memory as plain Markdown in your repo and routes a bounded context pac
 
 **Durable memory. Minimal context.**
 
-[![Version](https://img.shields.io/badge/version-0.14.0-blue.svg)](https://github.com/waittim/MemoryCustodian/releases/latest)
+[![Version](https://img.shields.io/badge/version-0.15.0-blue.svg)](https://github.com/waittim/MemoryCustodian/releases/latest)
 [![CI](https://github.com/waittim/MemoryCustodian/actions/workflows/ci.yml/badge.svg)](https://github.com/waittim/MemoryCustodian/actions/workflows/ci.yml)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-agnostic-blue.svg)](#)
 [![Design: Offline-first](https://img.shields.io/badge/design-offline--first-blue.svg)](#)
 [![Blog](https://img.shields.io/badge/blog-MemoryCustodian-orange.svg)](https://www.zekun.blog/2026/07/01/memory-custodian/)
+
+> **0.15.0 is a development candidate.** See the [latest published release](https://github.com/waittim/MemoryCustodian/releases/latest).
 
 ## Why MemoryCustodian?
 
@@ -144,6 +146,12 @@ memory-custodian read --task implementation --no-local
 ```
 
 Canonical tasks: `general`, `planning`, `implementation`, `artifact`, `preferences`, `history`, and `maintenance`.
+
+If a routed file exceeds its budget, `read --explain` lists the omitted units.
+Use `memory-custodian show 'constraints.md#unit-2'` to inspect a reported legacy
+unit, or pass the reported Entry ID to `show`. A reference ending in `#line-4`
+points to line 4 of the named source file. Rerun `read` after edits because
+positions can change. [Budget reference rules](skills/memory-custodian/references/routing-policy.md#budget-references)
 
 Enable path-matched areas:
 ```bash
@@ -316,7 +324,7 @@ MemoryCustodian was developed prior to OpenAI Build Week (v0.7.0 baseline) and e
 ## Upgrading & Versioning
 
 MemoryCustodian tracks related package and protocol schemas:
-- **Package version** (`0.14.0`): CLI, skill bundle, and plugin metadata.
+- **Package version** (`0.15.0`): CLI, skill bundle, and plugin metadata.
 - **Protocol version** (`0.8`): manifest/routing rules, Entry schema 3, transaction schema 1, audit schema 1, and output envelope schema 1.
 - **Erasure scope** (`1`): the canonical `data.erasure_scope` child object shared by forget, purge, ID forget, local reset, and recovery.
 - **Project memory version**: Protocol metadata declared in your repository's `manifest.md`.
@@ -357,6 +365,10 @@ records all 72 real sessions across 18 tasks and four conditions, including
 failures. This development pilot does not establish improved task success,
 reliability, or token use. See [`benchmarks/README.md`](benchmarks/README.md)
 for the evidence boundary and reproduction instructions.
+
+The [0.15 discovery checks](benchmarks/README.md#scoped-discovery) test which
+facts reach a strict read and measure a separate offline lexical scan. The
+product still routes memory solely from the manifest and explicit inputs.
 
 ---
 

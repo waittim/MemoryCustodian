@@ -6,7 +6,11 @@ from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path, PurePosixPath
 import re
+from typing import TYPE_CHECKING, Iterator
 import uuid
+
+if TYPE_CHECKING:
+    from .protocol import MarkdownDocument, MarkdownUnit
 
 ENTRY_SCHEMA_VERSION = "3"
 BODY_FENCE_SCHEMA_VERSION = "2"
@@ -180,6 +184,36 @@ def generate_entry_id(kind: str, existing_ids: set[str] | None = None, *, day: d
 
 def entry_ids(text: str) -> list[str]:
     return [match.group(0) for match in ENTRY_ID_RE.finditer(text)]
+
+
+@dataclass(frozen=True)
+class UnitReference:
+    source: MarkdownUnit
+    ref: str
+    legacy: bool = False
+
+
+def unit_references(module: str, document: MarkdownDocument) -> Iterator[UnitReference]:
+    """Share one positional namespace between budget reports and list/show."""
+    from .markdown import canonical_h2_parts
+
+    ordinal = 0
+    for unit in document.units:
+        if unit.kind in {"h2", "bullet"}:
+            # A formal H2 occupies a position even though it has its own ID.
+            ordinal += 1
+            if unit.kind == "h2":
+                heading = canonical_h2_parts(unit.text.partition("\n")[0], ENTRY_HEADING_ID_RE)
+                if heading:
+                    yield UnitReference(unit, heading[0])
+                    continue
+            # Malformed formal headings must not become selectable legacy entries.
+            if module != "brief.md" and not ENTRY_ID_RE.search(unit.heading or ""):
+                yield UnitReference(unit, f"{module}#unit-{ordinal}", legacy=True)
+                continue
+        # Non-entry prose can be located in source, but must never alias a
+        # selectable unit or an ID that happens to be mentioned in its text.
+        yield UnitReference(unit, f"{module}#line-{unit.start_line + 1}")
 
 
 def heading_entry_ids(text: str) -> list[str]:
