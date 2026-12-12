@@ -1,6 +1,8 @@
 # MemoryCustodian v0.14.0 candidate readiness
 
-Updated: 2026-11-17. Status: validated candidate for release review; not published.
+Candidate validation recorded on 2026-11-17. See the
+[GitHub release](https://github.com/waittim/MemoryCustodian/releases/tag/v0.14.0)
+for the final source and distribution checksums.
 
 The proposed release improves evaluation contracts and verification reliability.
 It does not change production memory semantics, authoritative routing, or the
@@ -40,9 +42,8 @@ checks, not live-agent task successes or held-out effectiveness evidence.
 | Diagnostic follow-up | COMPLETE, mixed | The independent two-task sample recorded missing-scope PASS and unconfirmed-observation FAIL; preserve both outcomes. |
 | Observer correction and independent sample | PASS, bounded | 14 observer tests passed, including real CLI controls. One new candidate-task session passed under the separately fixed method `8f0bbe1`; see the [result](evaluations/INSTALLED-SKILL-LIVE-OBSERVER-RESULTS-2026-11-17.md). |
 | Remote compatibility CI | PASS | All ten Linux/Windows × Python 3.10–3.14 jobs passed for implementation commit `8f0bbe1`: [CI run 44157617701](https://github.com/waittim/MemoryCustodian/actions/runs/44157617701). The [record](evaluations/CI-CANDIDATE-RESULTS-2026-11-17.json) pins that SHA and each job. Subsequent evidence-only commits receive their own branch CI. |
-| Reproducible distribution builds | PASS, payload pinned | ZIP and tar.gz each reproduced byte-for-byte from `d125910`; both extracted runtimes passed strict routing, check and audit. The packaging script and all payload paths remain unchanged through `8f0bbe1` and current documentation-only updates. See the [build record](evaluations/PACKAGE-BUILD-RESULTS-2026-11-17.md). |
+| Reproducible candidate builds | PASS, payload pinned | ZIP and tar.gz each reproduced byte-for-byte from `d125910`. Both extracted runtimes passed strict routing, check and audit. See the [candidate build record](evaluations/PACKAGE-BUILD-RESULTS-2026-11-17.md). |
 | Reviewed candidate source | PASS | WP14A `307e326`, WP14B `f5d69a9`, candidate `d125910`, and observer correction `8f0bbe1` are committed. Final validation records accompany this document in a separate evidence commit. |
-| Final tag and publication | NOT AUTHORIZED | Current work covers candidate preparation and CI. Final tagging and publication require separate explicit user authorization. |
 
 The scoped candidate checks above are complete. The final evidence commit's CI
 is checked before handoff. Live observations constrain the workflow claims that
@@ -109,6 +110,6 @@ preceded it. No old result is regraded, and no discarded workspace is attested.
   interruption-specific failure or prove checkpointing generally useless.
   That deferral does not block the evaluation-reliability release scope.
 
-The candidate is ready for review of this evaluation-reliability scope. Tagging,
-merging, and publication are separate actions; this record does not announce a
-published release or extend the measured workflow claims.
+The candidate validation supported review of this evaluation-reliability scope.
+PR #7 merged that scope into `main`, where all ten compatibility jobs passed.
+[Merge CI](https://github.com/waittim/MemoryCustodian/actions/runs/48953993369)

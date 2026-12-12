@@ -16,8 +16,6 @@ It stores memory as plain Markdown in your repo and routes a bounded context pac
 [![Design: Offline-first](https://img.shields.io/badge/design-offline--first-blue.svg)](#)
 [![Blog](https://img.shields.io/badge/blog-MemoryCustodian-orange.svg)](https://www.zekun.blog/2026/07/01/memory-custodian/)
 
-> Development candidate: **0.14.0**. The published release remains available through the release link above.
-
 ## Why MemoryCustodian?
 
 New agent sessions often start by relearning decisions your repository already made: architecture constraints, preferred workflows, rejected approaches, and the current project shape. The usual workaround is to paste more into prompts or platform instruction files, which makes every task heavier.

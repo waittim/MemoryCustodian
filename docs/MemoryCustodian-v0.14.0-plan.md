@@ -1,12 +1,12 @@
 # MemoryCustodian v0.14.0 development plan
 
-Status: Candidate validated for release review; no tag or release published.
+Status: Implementation and validation complete. The scope was merged in
+[PR #7](https://github.com/waittim/MemoryCustodian/pull/7).
 
 Started: 2026-11-16.
 
 Target: Evidence-backed reliability and evaluation-contract improvements.
-Compatibility: Candidate package 0.14.0; Shared Protocol 0.8; Entry schema 3.
-Candidate metadata is prepared for validation; this is not a release announcement.
+Compatibility: Package 0.14.0, Shared Protocol 0.8, Entry schema 3.
 
 ## Scope decision
 
@@ -207,6 +207,6 @@ mandatory release features. Before any 0.14 release, identify the work actually
 shipped, pass its relevant checks and repository-required tests, retain the
 historical evidence, and keep public claims within the measured scope.
 
-Candidate metadata is prepared under the user's instruction to execute this
-plan. Tagging and publication remain separate from candidate validation. See
-the [readiness record](MemoryCustodian-v0.14.0-readiness.md) for remaining gates.
+See the [candidate readiness record](MemoryCustodian-v0.14.0-readiness.md) for the
+validation evidence and the [release notes](../RELEASE-NOTES.md) for the shipped
+scope.
