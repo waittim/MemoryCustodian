@@ -193,13 +193,15 @@ class UnitReference:
     legacy: bool = False
 
 
-def unit_references(module: str, document: MarkdownDocument) -> Iterator[UnitReference]:
+def unit_references(module: str, document: MarkdownDocument, *, canonical: bool) -> Iterator[UnitReference]:
     """Share one positional namespace between budget reports and list/show."""
     from .markdown import canonical_h2_parts
 
     ordinal = 0
     for unit in document.units:
-        if unit.kind in {"h2", "bullet"}:
+        # A direct manifest route can load a file outside the index. Even
+        # a formal-looking heading there cannot claim an indexed entry's ID.
+        if canonical and unit.kind in {"h2", "bullet"}:
             # A formal H2 occupies a position even though it has its own ID.
             ordinal += 1
             if unit.kind == "h2":

@@ -69,7 +69,7 @@ def _legacy_records(snapshot: MemorySnapshot, *, include_archive: bool) -> list[
             continue
         if source.markdown_document is None:
             raise ValueError(f"Cannot list entries in malformed Markdown: {relative}")
-        for item in unit_references(relative, source.markdown_document):
+        for item in unit_references(relative, source.markdown_document, canonical=source.canonical):
             if not item.legacy:
                 continue
             scope = (

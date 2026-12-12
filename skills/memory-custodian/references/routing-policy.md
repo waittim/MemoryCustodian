@@ -47,6 +47,8 @@ reports the same references.
   do not consume positions.
 - A source locator such as `brief.md#line-4` points to a one-based line in
   the routed file. It has no selectable entry and cannot be passed to `show`.
+  Files routed directly outside the canonical index use line references
+  even when a heading contains an existing entry ID.
 
 Positional references describe the captured file. Rerun the same scoped read
 after edits. Inspecting a reference does not authorize additional modules,

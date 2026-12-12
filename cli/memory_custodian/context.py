@@ -167,6 +167,7 @@ def _pack(
     text: str,
     budget: int | None,
     *,
+    canonical: bool,
     document=None,
 ) -> tuple[str, tuple[BudgetOmission, ...], bool]:
     # The routing path supplies the Markdown document captured in the shared
@@ -197,7 +198,7 @@ def _pack(
         break
     omissions = tuple(
         BudgetOmission(module_id, item.ref)
-        for index, item in enumerate(unit_references(module_id, document))
+        for index, item in enumerate(unit_references(module_id, document, canonical=canonical))
         if index >= stop
     )
     return render_markdown_document(document, chosen).strip(), omissions, oversized
@@ -300,6 +301,7 @@ def route_context(
             module.module_id,
             source.text,
             budget_for(module.module_id),
+            canonical=source.canonical,
             document=source.markdown_document,
         )
         if packed:
