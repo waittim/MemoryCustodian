@@ -1,5 +1,12 @@
 # Benchmark evidence
 
+## Scoped discovery — 2026-12-12
+
+The [0.15 offline evaluation](DISCOVERY-RESULTS.md) checks the actual strict
+read output for all 18 development fixtures. A separate lexical benchmark
+measures eight queries at two corpus sizes. The original live outcomes below
+remain unchanged.
+
 ## Completed development pilot — 2026-11-13
 
 - Package: 0.13.0; Protocol: 0.8; Entry schema: 3.

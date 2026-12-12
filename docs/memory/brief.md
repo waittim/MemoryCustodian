@@ -15,6 +15,6 @@ Current direction:
 - Keep optional preferences, changelog, rules, profiles, areas, and archive disabled until needed.
 - Keep context packs small and manifest-driven; substantial work uses `brief.md` plus root constraints and explicit scope.
 - Keep memory useful through real project briefs, concise scope-first decisions, and semantic review before decision archival.
-- Evaluate governed memory with controlled, information-matched pilots before adding recall, checkpoints, or memory formation. Require held-out evidence for general effectiveness claims; keep Protocol 0.8.
-- 0.14 release scope: five v2 contracts pass 89 offline controls. Preserve historical definitions and results. See RELEASE-NOTES.md.
-- Installed CLI smoke passes. Initial Skill sample: one PASS, two BLOCKER; diagnostics: one PASS, one FAIL; corrected observer sample: one PASS. Preserve cohorts. Automatic discovery and checkpoint value remain unproven. Evidence: docs/MemoryCustodian-v0.14.0-readiness.md.
+- Keep Protocol 0.8. Require information-matched pilots before recall, checkpoints or memory formation and held-out evidence for general effectiveness claims.
+- 0.15 fixes budget references. All 18 fixture reads delivered their facts. Keep lexical scans offline in benchmarks and defer product recall and indexes. See docs/evaluations/benchmark/DISCOVERY-RESULTS.md.
+- Preserve pilot results, 89 offline contract controls and separate installed Skill samples, including failures and blockers. Automatic discovery and checkpoint value remain unproven. See docs/MemoryCustodian-v0.14.0-readiness.md.

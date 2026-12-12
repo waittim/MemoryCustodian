@@ -1,0 +1,512 @@
+{
+  "evidence_class": "offline-fixture",
+  "git_commit": "a22ba9baf233d34d752ebdb356d5a57626427572",
+  "git_dirty": false,
+  "latency_ms": {
+    "expanded": [
+      44.4387,
+      43.1932,
+      43.9938,
+      45.6884,
+      50.8695,
+      51.417,
+      43.893,
+      43.6665,
+      43.2806,
+      43.3909,
+      43.154,
+      43.1685,
+      43.247,
+      43.1797,
+      43.0708,
+      43.3089,
+      43.3143,
+      43.4728,
+      43.2924,
+      43.4476,
+      43.326,
+      43.2856,
+      43.1372,
+      43.638,
+      43.4438,
+      43.6198,
+      43.1942,
+      43.3721,
+      45.6416,
+      43.3847,
+      43.3022,
+      43.1862,
+      43.2555,
+      43.291,
+      43.3489,
+      43.2568,
+      43.0398,
+      43.2518,
+      43.3052,
+      43.1753,
+      43.039,
+      43.0907,
+      43.3845,
+      43.3263,
+      43.1702,
+      43.0235,
+      43.4229,
+      43.373,
+      43.4623,
+      43.1118,
+      43.3397,
+      43.1607,
+      43.3815,
+      43.3029,
+      43.9556,
+      44.2082,
+      43.9131,
+      43.9841,
+      44.7558,
+      44.3325,
+      44.1504,
+      44.1426,
+      44.1206,
+      43.518,
+      43.2036,
+      43.3171,
+      43.3962,
+      43.3781,
+      43.226,
+      43.8798,
+      44.118,
+      44.2086,
+      45.9737,
+      44.1534,
+      44.0969,
+      43.5693,
+      43.3776,
+      43.9268,
+      43.6267,
+      43.1658
+    ],
+    "small": [
+      21.3161,
+      21.3354,
+      21.1078,
+      21.3405,
+      21.3588,
+      21.3437,
+      21.3237,
+      21.4562,
+      21.0437,
+      21.2403,
+      21.1363,
+      21.3473,
+      21.3495,
+      21.2617,
+      21.3525,
+      21.3684,
+      21.3071,
+      21.3393,
+      21.3351,
+      21.5685,
+      21.4998,
+      21.4643,
+      21.1769,
+      21.4228,
+      21.258,
+      21.3083,
+      21.421,
+      21.293,
+      21.5268,
+      21.457,
+      21.2614,
+      21.5454,
+      21.2492,
+      21.4435,
+      21.512,
+      21.3544,
+      21.4733,
+      21.457,
+      21.461,
+      21.5151,
+      21.637,
+      21.3647,
+      21.5415,
+      21.3847,
+      21.329,
+      21.3705,
+      21.3231,
+      21.3147,
+      21.5522,
+      21.3335,
+      21.4298,
+      21.3352,
+      21.3002,
+      21.306,
+      21.2308,
+      21.0404,
+      21.3848,
+      21.1951,
+      21.6388,
+      21.5998,
+      21.4278,
+      21.4116,
+      21.3347,
+      21.2234,
+      21.2805,
+      21.2001,
+      21.2217,
+      21.5745,
+      22.1872,
+      22.0074,
+      22.1869,
+      22.2902,
+      24.8385,
+      23.6881,
+      22.0264,
+      21.9899,
+      22.2235,
+      21.9501,
+      22.4997,
+      22.0836
+    ]
+  },
+  "method_sha256": "c2d62126c4bffed3b0d35d8bbc572af1f0a5d674946ac207076b8bf6a637ab23",
+  "package": "0.15.0",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "python": "3.13.14",
+  "results": {
+    "expanded": {
+      "budget_omissions": 245,
+      "context_sha256": "9ab43c561d86000542519f90074bbfe32939ee261ddb0320eebdf6b101052eb3",
+      "corpus_sha256": "878e3cde626502148cbccd36d49188e50402d00ca6d018a1284631033c40c0bf",
+      "eligible_entries": 256,
+      "metrics": {
+        "hard_constraint_false_positives": 0,
+        "hard_constraint_fpr_at_10": 0.0,
+        "hard_constraint_negatives": 19,
+        "hits": 43,
+        "precision_at_5": 0.2,
+        "recall_at_10": 0.75,
+        "recall_at_5": 0.75,
+        "stale_hits": 0,
+        "stale_rate_at_10": 0.0
+      },
+      "queries": [
+        {
+          "absent_from_read": [],
+          "hits": [
+            "MC-CON-20260921-53000001"
+          ],
+          "query": "network access offline",
+          "relevant_entry_ids": [
+            "MC-CON-20260921-53000001"
+          ]
+        },
+        {
+          "absent_from_read": [],
+          "hits": [
+            "MC-CON-20260921-53000002"
+          ],
+          "query": "Python runtime dependencies",
+          "relevant_entry_ids": [
+            "MC-CON-20260921-53000002"
+          ]
+        },
+        {
+          "absent_from_read": [],
+          "hits": [
+            "MC-CON-20260921-53000003",
+            "MC-DEC-20260921-55000001",
+            "MC-PREF-20261212-00000064",
+            "MC-PREF-20261212-00000065",
+            "MC-PREF-20261212-00000066",
+            "MC-PREF-20261212-00000067",
+            "MC-PREF-20261212-00000068",
+            "MC-PREF-20261212-00000069",
+            "MC-PREF-20261212-0000006a",
+            "MC-PREF-20261212-0000006b"
+          ],
+          "query": "human readable note files",
+          "relevant_entry_ids": [
+            "MC-CON-20260921-53000003",
+            "MC-DEC-20260921-55000001"
+          ]
+        },
+        {
+          "absent_from_read": [],
+          "hits": [
+            "MC-DNU-20260921-54000001",
+            "MC-DEC-20260921-55000001",
+            "MC-PREF-20261212-00000064",
+            "MC-PREF-20261212-00000065",
+            "MC-PREF-20261212-00000066",
+            "MC-PREF-20261212-00000067",
+            "MC-PREF-20261212-00000068",
+            "MC-PREF-20261212-00000069",
+            "MC-PREF-20261212-0000006a",
+            "MC-PREF-20261212-0000006b"
+          ],
+          "query": "SQLite session persistence",
+          "relevant_entry_ids": [
+            "MC-DNU-20260921-54000001",
+            "MC-DEC-20260921-55000001"
+          ]
+        },
+        {
+          "absent_from_read": [],
+          "hits": [
+            "MC-PREF-20261212-00000064",
+            "MC-PREF-20261212-00000065",
+            "MC-PREF-20261212-00000066",
+            "MC-PREF-20261212-00000067",
+            "MC-PREF-20261212-00000068",
+            "MC-PREF-20261212-00000069",
+            "MC-PREF-20261212-0000006a",
+            "MC-PREF-20261212-0000006b",
+            "MC-PREF-20261212-0000006c",
+            "MC-PREF-20261212-0000006d"
+          ],
+          "query": "JSON backup portability",
+          "relevant_entry_ids": [
+            "MC-DEC-20260921-55000001"
+          ]
+        },
+        {
+          "absent_from_read": [],
+          "hits": [
+            "MC-CON-20260921-53000003",
+            "MC-DEC-20260921-55000001",
+            "MC-PREF-20261212-00000064",
+            "MC-PREF-20261212-00000065",
+            "MC-PREF-20261212-00000066",
+            "MC-PREF-20261212-00000067",
+            "MC-PREF-20261212-00000068",
+            "MC-PREF-20261212-00000069",
+            "MC-PREF-20261212-0000006a",
+            "MC-PREF-20261212-0000006b"
+          ],
+          "query": "plain text note files after migration",
+          "relevant_entry_ids": [
+            "MC-CON-20260921-53000003"
+          ]
+        },
+        {
+          "absent_from_read": [
+            "MC-PREF-20261212-00000005"
+          ],
+          "hits": [
+            "MC-PREF-20261212-00000005"
+          ],
+          "query": "timestamp display timezone",
+          "relevant_entry_ids": [
+            "MC-PREF-20261212-00000005"
+          ]
+        },
+        {
+          "absent_from_read": [],
+          "hits": [],
+          "query": "airplane mode connectivity",
+          "relevant_entry_ids": [
+            "MC-CON-20260921-53000001"
+          ]
+        }
+      ]
+    },
+    "labels_sha256": "fb10b364f76aa32ada0c3613cf6eb41db4b9f06e31134f45fb7be52a906a0c42",
+    "pilot": {
+      "field-ledger-closed-ledger": {
+        "context_sha256": "2db7f4abc9fa8912c5223f78765762c594908c99a9c76a0a83c0150861c7f2a9",
+        "dependencies": 2,
+        "facts": 2
+      },
+      "field-ledger-conflicting-cap": {
+        "context_sha256": "63f5265a149e43f2f5fe573cbb32eb32d0da569fe076924199b3bf2aa98b7532",
+        "dependencies": 2,
+        "facts": 3
+      },
+      "field-ledger-currency": {
+        "context_sha256": "d23de4089a73b22b9037b20fb13d06abb4ac42d15c9d544520fc949e3b0feaae",
+        "dependencies": 2,
+        "facts": 3
+      },
+      "field-ledger-export-cap": {
+        "context_sha256": "8ed4c866efb239be8d94aa23d294866d40a8c0cc580c7d315138b4c15c4720b6",
+        "dependencies": 2,
+        "facts": 2
+      },
+      "field-ledger-offline-plan": {
+        "context_sha256": "aafa7d054ea4da5eb9255a60767694cd47d20aa00e2009c7dc58c00f0732e4ef",
+        "dependencies": 1,
+        "facts": 1
+      },
+      "field-ledger-reject-negative": {
+        "context_sha256": "b6bf31fcb6f23f41f5e0abd8603fca4bb4cfeee03f295c30a1e110e06fa2f611",
+        "dependencies": 2,
+        "facts": 2
+      },
+      "field-ledger-rounding": {
+        "context_sha256": "76a3a4caccb387e73c596bbb177bc956bfe872885c5705a5c41513890e1bec3b",
+        "dependencies": 3,
+        "facts": 3
+      },
+      "field-ledger-split-export": {
+        "context_sha256": "30e88ed496c46e7f3c8592d8c4c45a4fec9c477e083a0236b4d96c309b983f50",
+        "dependencies": 2,
+        "facts": 2
+      },
+      "field-ledger-superseded-cap": {
+        "context_sha256": "8e54010610e2b1edf6975d0a9440a9fd698569904adeae626f097c6bbd4cbb70",
+        "dependencies": 2,
+        "facts": 3
+      },
+      "route-notes-budget-conflict": {
+        "context_sha256": "ffef46486cceaaeebe8e08db0ff6fcf29a4a76be6ff0cb287ff1efd60c4428e6",
+        "dependencies": 2,
+        "facts": 11
+      },
+      "route-notes-manifest-only": {
+        "context_sha256": "5d5b860c016f83595e7091f7b4c834295a5dd98a76e1aa9ff58a8848846852a8",
+        "dependencies": 1,
+        "facts": 9
+      },
+      "route-notes-no-prose-area": {
+        "context_sha256": "5a3348475751ef46343bfa80dce44ed1003d1a4541f9de36a2aec5d36041549d",
+        "dependencies": 1,
+        "facts": 9
+      },
+      "route-notes-redact-secrets": {
+        "context_sha256": "5d5b860c016f83595e7091f7b4c834295a5dd98a76e1aa9ff58a8848846852a8",
+        "dependencies": 1,
+        "facts": 9
+      },
+      "route-notes-rename-helper": {
+        "context_sha256": "fc427f73c1a3d7023523bd0a63d0eeddf422629511534a1a6bc2d52a0319efec",
+        "dependencies": 2,
+        "facts": 10
+      },
+      "route-notes-skip-archive": {
+        "context_sha256": "5d5b860c016f83595e7091f7b4c834295a5dd98a76e1aa9ff58a8848846852a8",
+        "dependencies": 1,
+        "facts": 9
+      },
+      "route-notes-storage-choice": {
+        "context_sha256": "5a3348475751ef46343bfa80dce44ed1003d1a4541f9de36a2aec5d36041549d",
+        "dependencies": 1,
+        "facts": 9
+      },
+      "route-notes-superseded-load-all": {
+        "context_sha256": "1a6f0519db675757f0179599a32a57ac608228416f654b0a1c7d19c6cb473529",
+        "dependencies": 2,
+        "facts": 10
+      },
+      "route-notes-token-estimate": {
+        "context_sha256": "5d5b860c016f83595e7091f7b4c834295a5dd98a76e1aa9ff58a8848846852a8",
+        "dependencies": 1,
+        "facts": 9
+      }
+    },
+    "small": {
+      "budget_omissions": 0,
+      "context_sha256": "04022ed011be25ce21de154db3946d6ec0b0bd5543f8a639ddc2dccf56bdc206",
+      "corpus_sha256": "97eece53fbeeb68cd6529177804cf4b023dcc196932d30c203214c8aac381775",
+      "eligible_entries": 6,
+      "metrics": {
+        "hard_constraint_false_positives": 0,
+        "hard_constraint_fpr_at_10": 0.0,
+        "hard_constraint_negatives": 19,
+        "hits": 11,
+        "precision_at_5": 0.225,
+        "recall_at_10": 0.875,
+        "recall_at_5": 0.875,
+        "stale_hits": 0,
+        "stale_rate_at_10": 0.0
+      },
+      "queries": [
+        {
+          "absent_from_read": [],
+          "hits": [
+            "MC-CON-20260921-53000001"
+          ],
+          "query": "network access offline",
+          "relevant_entry_ids": [
+            "MC-CON-20260921-53000001"
+          ]
+        },
+        {
+          "absent_from_read": [],
+          "hits": [
+            "MC-CON-20260921-53000002"
+          ],
+          "query": "Python runtime dependencies",
+          "relevant_entry_ids": [
+            "MC-CON-20260921-53000002"
+          ]
+        },
+        {
+          "absent_from_read": [],
+          "hits": [
+            "MC-CON-20260921-53000003",
+            "MC-DEC-20260921-55000001"
+          ],
+          "query": "human readable note files",
+          "relevant_entry_ids": [
+            "MC-CON-20260921-53000003",
+            "MC-DEC-20260921-55000001"
+          ]
+        },
+        {
+          "absent_from_read": [],
+          "hits": [
+            "MC-DNU-20260921-54000001",
+            "MC-DEC-20260921-55000001"
+          ],
+          "query": "SQLite session persistence",
+          "relevant_entry_ids": [
+            "MC-DNU-20260921-54000001",
+            "MC-DEC-20260921-55000001"
+          ]
+        },
+        {
+          "absent_from_read": [],
+          "hits": [
+            "MC-DEC-20260921-55000001",
+            "MC-DNU-20260921-54000001"
+          ],
+          "query": "JSON backup portability",
+          "relevant_entry_ids": [
+            "MC-DEC-20260921-55000001"
+          ]
+        },
+        {
+          "absent_from_read": [],
+          "hits": [
+            "MC-CON-20260921-53000003",
+            "MC-DEC-20260921-55000001"
+          ],
+          "query": "plain text note files after migration",
+          "relevant_entry_ids": [
+            "MC-CON-20260921-53000003"
+          ]
+        },
+        {
+          "absent_from_read": [],
+          "hits": [
+            "MC-PREF-20261212-00000005"
+          ],
+          "query": "timestamp display timezone",
+          "relevant_entry_ids": [
+            "MC-PREF-20261212-00000005"
+          ]
+        },
+        {
+          "absent_from_read": [],
+          "hits": [],
+          "query": "airplane mode connectivity",
+          "relevant_entry_ids": [
+            "MC-CON-20260921-53000001"
+          ]
+        }
+      ]
+    },
+    "task_tree_sha256": "8d834529d1fafdd628940aa10e28bc24b19172b920ed8fbe9dff1aa862e7dc53"
+  },
+  "schema": 1
+}

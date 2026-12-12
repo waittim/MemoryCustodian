@@ -926,6 +926,11 @@ If advisory recall or an index ships, require:
 
 If the 0.13 evaluation shows no meaningful discovery failure, defer recall and index work. Large synthetic fixtures alone are not evidence of user need.
 
+**0.15.0 candidate decision, 2026-12-12.** The [offline discovery evaluation](evaluations/benchmark/DISCOVERY-RESULTS.md)
+found all declared facts in 18 scoped reads. Keep the lexical scan in the
+benchmark and defer product recall and indexing. The [candidate](MemoryCustodian-v0.15.0-plan.md)
+corrects budget references used for explicit lookup.
+
 ---
 
 # 7. v0.16.0 — Memory Formation, Provenance, and Freshness Lifecycle

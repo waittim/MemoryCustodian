@@ -13,7 +13,7 @@ Use `--timing-rounds 10` for a local timing sample, `--record <new-file>` to
 retain UTF-8/LF evidence, and `--verify <record>` to compare deterministic
 results. Each record is created once. Verification excludes machine details,
 Git metadata, method digest and timing observations. Historical outcome
-checks remain independent.
+checks remain independent. See the [recorded results and method](../docs/evaluations/benchmark/DISCOVERY-RESULTS.md).
 
 ## Original development pilot
 
