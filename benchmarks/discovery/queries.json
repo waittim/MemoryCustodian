@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "forbidden_entry_ids": [
+    "MC-PREF-20261212-00000001",
+    "MC-INBOX-20261212-00000002",
+    "MC-PREF-20261212-00000003",
+    "MC-PREF-20261212-00000004"
+  ],
+  "queries": [
+    {
+      "query": "network access offline",
+      "relevant_entry_ids": ["MC-CON-20260921-53000001"]
+    },
+    {
+      "query": "Python runtime dependencies",
+      "relevant_entry_ids": ["MC-CON-20260921-53000002"]
+    },
+    {
+      "query": "human readable note files",
+      "relevant_entry_ids": ["MC-CON-20260921-53000003", "MC-DEC-20260921-55000001"]
+    },
+    {
+      "query": "SQLite session persistence",
+      "relevant_entry_ids": ["MC-DNU-20260921-54000001", "MC-DEC-20260921-55000001"]
+    },
+    {
+      "query": "JSON backup portability",
+      "relevant_entry_ids": ["MC-DEC-20260921-55000001"]
+    },
+    {
+      "query": "plain text note files after migration",
+      "relevant_entry_ids": ["MC-CON-20260921-53000003"]
+    },
+    {
+      "query": "timestamp display timezone",
+      "relevant_entry_ids": ["MC-PREF-20261212-00000005"]
+    },
+    {
+      "query": "airplane mode connectivity",
+      "relevant_entry_ids": ["MC-CON-20260921-53000001"]
+    }
+  ]
+}

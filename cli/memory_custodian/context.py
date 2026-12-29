@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from pathlib import Path
 import re
 
+from .entries import unit_references
 from .protocol import (
     budget_for,
     estimate_tokens,
@@ -161,17 +162,12 @@ def _optional_route(
     )
 
 
-def _unit_ref(module_id: str, text: str, ordinal: int) -> str:
-    first = text.splitlines()[0] if text.splitlines() else ""
-    match = re.search(r"\bMC-(?:DEC|CON|DNU|PREF|AREA|INBOX|TOMB)-\d{8}-[0-9a-f]{8}\b", first, re.I)
-    return match.group(0) if match else f"{module_id}#unit-{ordinal}"
-
-
 def _pack(
     module_id: str,
     text: str,
     budget: int | None,
     *,
+    canonical: bool,
     document=None,
 ) -> tuple[str, tuple[BudgetOmission, ...], bool]:
     # The routing path supplies the Markdown document captured in the shared
@@ -201,9 +197,9 @@ def _pack(
             stop = index
         break
     omissions = tuple(
-        BudgetOmission(module_id, _unit_ref(module_id, unit.text, index + 1))
-        for index, unit in enumerate(document.units[stop:], start=stop)
-        if unit.kind != "preamble"
+        BudgetOmission(module_id, item.ref)
+        for index, item in enumerate(unit_references(module_id, document, canonical=canonical))
+        if index >= stop
     )
     return render_markdown_document(document, chosen).strip(), omissions, oversized
 
@@ -305,6 +301,7 @@ def route_context(
             module.module_id,
             source.text,
             budget_for(module.module_id),
+            canonical=source.canonical,
             document=source.markdown_document,
         )
         if packed:
