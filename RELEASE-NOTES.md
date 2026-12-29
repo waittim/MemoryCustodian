@@ -2,7 +2,11 @@
 
 ## Unreleased
 
-_Candidate for package version 0.15.0 (unreleased)._
+## v0.15.0 - 2026-12-28
+
+Package 0.15.0 fixes budget references and legacy entry lookups, and adds
+offline scoped-discovery checks. It uses Protocol 0.8 and Entry schema 3.
+No migration is required.
 
 ### Scoped discovery
 

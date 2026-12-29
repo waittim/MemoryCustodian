@@ -1,6 +1,6 @@
 # MemoryCustodian 0.15.0 scope and validation
 
-**Unreleased candidate, 2026-12-12.** The branch starts at `origin/main`
+**Finalized for v0.15.0 release, 2026-12-28 (candidate prepared 2026-12-12).** The branch starts at `origin/main`
 commit `c6cd5b1` (v0.14.0). Commits `a22ba9b` and `5bef150` implement the
 package changes. Protocol 0.8 and Entry schema 3 remain in effect.
 No migration is required.
@@ -97,4 +97,9 @@ wrapper checks described above.
 | tar.gz | 61 | `047aee2912ad7ee81aa6c15a86f3ee24b1c4aa8527f0794fb3ff547c959b1f36` |
 
 CI runs offline discovery verification on Linux and Windows. Live
-inference remains opt-in. These checks do not publish the package.
+inference remains opt-in. Branch CI passed for `dc301b1` in
+[run 49018210570](https://github.com/waittim/MemoryCustodian/actions/runs/49018210570).
+Removing the development-candidate notice from `README.md` changes the plugin
+payload, so the final `v0.15.0` release archives and `.sha256` files are
+rebuilt from the release commit and attached to the GitHub Release; the
+candidate checksums above remain tied to `5bef150`.
